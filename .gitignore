@@ -2,3 +2,5 @@
 .DS_Store
 node_modules
 *.zip
+font-*.html
+*-draft.html

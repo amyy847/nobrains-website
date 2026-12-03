@@ -12,7 +12,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -40,46 +40,61 @@
     <a class="big" href="about.html" aria-current="page">About</a>
     <a class="big" href="contact.html">Contact</a>
   </nav>
-  <div class="mm-foot"><a href="mailto:nobrainscollective@gmail.com">nobrainscollective@gmail.com</a><span>We’ll take it from here.</span></div>
+  <div class="mm-foot"><a href="mailto:nobrainscollective@gmail.com">nobrainscollective@gmail.com</a><span>Built around the brief.</span></div>
 </div>
 
 <main id="main" class="page-about">
 
-  <!-- Beat 1: hero -->
-  <section class="page-hero">
-    <div class="wrap about-hero__grid">
-      <h1 class="t-xl"><span class="ln"><span>No brains</span></span><span class="ln"><span>needed.</span></span></h1>
-      <p class="about-hero__p">We take the thinking, the management and the execution off our clients’ hands. They don’t need their brains. We’ll do the thinking for them.</p>
+  <!-- Hero -->
+  <section class="ab-hero">
+    <div class="wrap">
+      <p class="ab-label">About NOBRAINS</p>
+      <h1>No brains needed.</h1>
+      <p class="ab-lead">We take the thinking, the managing and the making off your hands.</p>
     </div>
   </section>
 
-  <!-- Beat 2: statement -->
-  <section class="beat beat--statement" data-reveal>
-    <div class="wrap">
-      <p class="statement-a">NOBRAINS is an independent creative and marketing agency.</p>
-      <p class="statement-b">Strategy, design, content and production under one roof.</p>
-    </div>
-  </section>
-
-  <!-- Beat 3: maroon band -->
-  <section class="beat band">
-    <div class="wrap">
-      <p class="band__text">We keep our client list small on purpose, so every brand gets the same attention from the first idea to the last detail.</p>
-    </div>
-  </section>
-
-  <!-- Beat 4: how the partnership works -->
-  <section class="beat beat--process" data-reveal>
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="t-l">How the partnership works</h2>
+  <!-- Who we are and what we do -->
+  <section class="ab-sec">
+    <div class="wrap ab-grid">
+      <div class="ab-body">
+        <h2>Outsourced in-house.</h2>
+        <p>Strategy, design, content and production. One team, working as part of yours.</p>
       </div>
-      <ol class="process">
-        <li><span class="num">01</span><h3>Sit down</h3><p>We get to know the business, the people and the problem before anything else.</p></li>
-        <li><span class="num">02</span><h3>Think it through</h3><p>Strategy, positioning and the one idea that will carry the brand.</p></li>
-        <li><span class="num">03</span><h3>Make it</h3><p>Identity, content, campaigns and websites, made in-house.</p></li>
-        <li><span class="num">04</span><h3>Stay on</h3><p>Monthly content, management and reporting, so the brand keeps moving.</p></li>
-      </ol>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="ab-sec">
+    <div class="wrap ab-grid">
+      <div class="ab-body">
+        <h2>How the partnership works</h2>
+        <p class="ab-sentence">We <span class="ab-nw"><button type="button" class="ab-step is-active" aria-controls="ab-detail" aria-current="true">sit down</button>,</span> <span class="ab-nw"><button type="button" class="ab-step" aria-controls="ab-detail">think it through</button>,</span> <span class="ab-nw"><button type="button" class="ab-step" aria-controls="ab-detail">make it</button>,</span> and <span class="ab-nw"><button type="button" class="ab-step" aria-controls="ab-detail">stay on</button>.</span></p>
+        <ul class="ab-details" id="ab-detail" aria-live="polite">
+          <li class="is-active"><span class="ab-lead-in">Sit down: </span>We get to know the business, the people and the problem before anything else.</li>
+          <li><span class="ab-lead-in">Think it through: </span>Strategy, positioning and the one idea that will carry the brand.</li>
+          <li><span class="ab-lead-in">Make it: </span>Identity, content, campaigns and websites, made in-house.</li>
+          <li><span class="ab-lead-in">Stay on: </span>Monthly content, management and reporting, so the brand keeps moving.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Small client list -->
+  <section class="ab-band">
+    <div class="wrap ab-grid">
+      <div class="ab-body">
+        <h2>We keep our client list small on purpose.</h2>
+        <p>So every brand gets our full attention.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="ab-cta">
+    <div class="wrap">
+      <h2>Fewer agencies to manage. More work delivered.</h2>
+      <a class="btn" href="contact.html">Get in touch</a>
     </div>
   </section>
 
@@ -109,5 +124,21 @@
 <script src="assets/js/projects.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/curtain.js"></script>
+<script>
+(function () {
+  var steps = document.querySelectorAll('.ab-step'), items = document.querySelectorAll('.ab-details li');
+  if (!steps.length || steps.length !== items.length) return;
+  function activate(i) {
+    steps.forEach(function (s, n) {
+      s.classList.toggle('is-active', n === i);
+      if (n === i) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+    });
+    items.forEach(function (li, n) { li.classList.toggle('is-active', n === i); });
+  }
+  steps.forEach(function (s, i) {
+    ['mouseenter', 'focus', 'click'].forEach(function (ev) { s.addEventListener(ev, function () { activate(i); }); });
+  });
+})();
+</script>
 </body>
 </html>

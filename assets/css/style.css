@@ -179,7 +179,7 @@ ul, ol { list-style: none; }
 
 /* ---------- Home hero ----------------------------------------------------- */
 
-.hero { min-height: 78svh; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--hero-top) 0 var(--section); }
+.hero { min-height: 78svh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--hero-top) + clamp(32px, 4.5vw, 64px)) 0 var(--section); } /* the home title sits a little lower than other pages' titles */
 .hero .eyebrow { color: var(--red); margin-bottom: clamp(28px, 4vw, 48px); }
 
 h1 em, h2 em { font-style: normal; color: var(--red); }

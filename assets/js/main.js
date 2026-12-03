@@ -38,7 +38,7 @@ const CONTACT_EMAIL = "nobrainscollective@gmail.com";
   /* ---------- Fade in on scroll ----------------------------------------- */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$(".page-hero .wrap > *, main .section .wrap > *, .site-footer .wrap > *:not(.footer-base)").forEach((el) => { el.classList.add("fade"); io.observe(el); });
+    $$(".page-hero .wrap > *, main .section .wrap > *").forEach((el) => { el.classList.add("fade"); io.observe(el); });
   }
 
   /* ---------- In-page anchors (e.g. services.html#stage-2) -------------
